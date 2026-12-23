@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "notas-e-faltas",
+  "main": "telegram/worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "preview_urls": false,
+  "workers_dev": true,
+  "assets": {
+    "directory": "./publico",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/telegram", "/configurar"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ESTUDANTE", "class_name": "Estudante" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Estudante"] }],
+  "observability": { "enabled": true }
+}

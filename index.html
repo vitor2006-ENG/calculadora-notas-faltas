@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Calculadora de notas e faltas</title>
+<meta name="claude:search" content="Calculadora em português para estudantes acompanharem notas e faltas por matéria. A pessoa lança provas, ADOs e projeto (PI) por pesos ou pela fórmula do professor, soma um ponto do comitê em uma matéria, vê quanto precisa tirar no que falta, simula a média final numa régua e controla quantas aulas ainda pode faltar. Visual de caderno em azul de caneta, amarelo marca-texto e vermelho. Também chamada de calculadora de média, grade calculator ou controle de presença.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Descubra quanto você precisa tirar para passar e quantas aulas ainda pode faltar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="faixa">
+  <div class="largura">
+    <div class="topo">
+      <h1>Notas e faltas</h1>
+      <button id="abrir-backup" class="claro">Backup</button>
+    </div>
+    <p id="sincronia" role="status" hidden></p>
+    <p id="aviso-exemplo" hidden>Estas matérias são exemplos. <button id="limpar" class="link">Começar com as minhas</button></p>
+    <nav id="materias" aria-label="Matérias"></nav>
+  </div>
+</header>
+
+<main id="detalhe" class="largura"></main>
+
+<div id="toast" role="status" hidden><span></span><button id="desfazer">Desfazer</button></div>
+
+<dialog id="backup" aria-labelledby="titulo-backup">
+  <h2 id="titulo-backup">Backup</h2>
+  <p>Sem o Telegram conectado, seus dados ficam só neste navegador. Copie o texto abaixo e guarde. Para restaurar em outro aparelho, cole o texto aqui.</p>
+  <textarea id="texto-backup" rows="8" spellcheck="false" aria-label="Texto do backup"></textarea>
+  <p id="msg-backup" role="status"></p>
+  <div class="acoes">
+    <button id="copiar" class="cheio">Copiar</button>
+    <button id="restaurar">Restaurar do texto</button>
+    <button id="fechar">Fechar</button>
+  </div>
+</dialog>
+
+<script src="js/formula.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/sincronia.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "calculadora-notas-faltas",
+  "version": "2.0.0",
+  "description": "Descubra quanto você precisa tirar para passar e quantas aulas ainda pode faltar. No navegador e no Telegram.",
+  "private": true,
+  "scripts": {
+    "test": "node --test testes/*.test.*js",
+    "site": "node telegram/copiar-site.mjs",
+    "dev": "npm run site && wrangler dev",
+    "publicar": "npm run site && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
